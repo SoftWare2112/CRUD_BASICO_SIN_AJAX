@@ -1,0 +1,306 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+
+:root {
+  --lemon:       #C8E63C;
+  --lemon-dark:  #9BB82A;
+  --lemon-pale:  #F3FAC0;
+  --dark:        #111A0D;
+  --dark-card:   #1A2410;
+  --dark-border: #2B3A1E;
+  --text-main:   #E8F0D4;
+  --text-muted:  #7A9060;
+  --accent:      #C8E63C;
+  --danger:      #E85D4A;
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--dark);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Layout Container ── */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ───────────────────────────────────────────
+   HEADER
+─────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--dark-border);
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--lemon);
+  text-transform: uppercase;
+  position: relative;
+  line-height: 1.1;
+}
+
+.header h1::after {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 3px;
+  background: var(--lemon);
+  border-radius: 2px;
+  margin-top: 6px;
+}
+
+.header .list {
+  display: flex;
+  align-items: center;
+}
+
+.header .list ul {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.header .list ul li {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 5px 14px;
+  border: 1px solid var(--dark-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.header .list ul li:hover {
+  color: var(--dark);
+  background: var(--lemon);
+  border-color: var(--lemon);
+}
+
+
+.article {
+  flex: 1;
+  padding: 32px 0;
+}
+
+/* ── Botón Registrar ── */
+.boton {
+  margin-bottom: 24px;
+}
+
+.boton .btn-primary {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  background-color: var(--lemon);
+  border: none;
+  color: var(--dark);
+  padding: 10px 22px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.boton .btn-primary:hover {
+  background-color: var(--lemon-dark);
+  transform: translateY(-1px);
+}
+
+.boton .btn-primary:active {
+  transform: translateY(0);
+}
+
+/* ── Tabla ── */
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--dark-border);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+/* Override Bootstrap dark table to match our theme */
+.table.table-dark {
+  background-color: var(--dark-card);
+  color: var(--text-main);
+  --bs-table-bg: var(--dark-card);
+  --bs-table-striped-bg: #1E2D14;
+  --bs-table-striped-color: var(--text-main);
+  --bs-table-hover-bg: #243318;
+  --bs-table-border-color: var(--dark-border);
+}
+
+.table.table-dark thead tr {
+  background-color: transparent;
+  border-bottom: 2px solid var(--dark-border);
+}
+
+.table.table-dark thead th {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--lemon);
+  padding: 14px 16px;
+  white-space: nowrap;
+}
+
+.table.table-dark tbody td {
+  padding: 13px 16px;
+  vertical-align: middle;
+  border-color: var(--dark-border);
+  color: var(--text-main);
+}
+
+/* Iconos de acción */
+.table.table-dark tbody td .bi {
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.2s, transform 0.15s;
+  display: inline-block;
+}
+
+.table.table-dark tbody td .bi-pencil-square {
+  color: var(--lemon);
+}
+
+.table.table-dark tbody td .bi-pencil-square:hover {
+  color: var(--lemon-dark);
+  transform: scale(1.15);
+}
+
+.table.table-dark tbody td .bi-trash3 {
+  color: var(--danger);
+}
+
+.table.table-dark tbody td .bi-trash3:hover {
+  color: #ff7a6a;
+  transform: scale(1.15);
+}
+
+
+.alert-info {
+  background-color: var(--dark-card);
+  border: 1px solid var(--dark-border);
+  color: var(--text-muted);
+  border-radius: var(--radius-md);
+  padding: 18px 24px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.alert-info::before {
+  content: '●';
+  color: var(--lemon);
+  font-size: 8px;
+}
+
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 28px 0 32px;
+  border-top: 1px solid var(--dark-border);
+  flex-wrap: wrap;
+}
+
+.footer h5 {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--lemon);
+  letter-spacing: 0.2px;
+  margin-bottom: 4px;
+}
+
+.footer p {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.footer ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
+}
+
+.footer ul li {
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.footer ul li:hover {
+  color: var(--text-main);
+}
+
+
+@media (max-width: 640px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer {
+    flex-direction: column;
+  }
+
+  .footer ul {
+    text-align: left;
+  }
+
+  .table.table-dark thead th,
+  .table.table-dark tbody td {
+    padding: 10px 12px;
+  }
+}
